@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.pem
+*.key
+*.db
+*.sqlite3
+keys/
+certs/
+results/*.pcap
