@@ -17,7 +17,11 @@ pip install -r requirements.txt
 ```
 
 ## Run
-TODO: server command, client commands.
+Dev TLS cert: `./scripts/gen_dev_cert.sh`, then
+```
+uvicorn src.server.app:app --ssl-keyfile certs/key.pem --ssl-certfile certs/cert.pem --port 8443
+```
+Tests: `pytest -q`. API: see docs/api_contract.md.
 
 ## Reproduce results
 TODO: how to run tests/ and attack scripts, where evidence goes (results/).
