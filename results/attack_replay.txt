@@ -1,0 +1,6 @@
+[1] send counter=1            -> HTTP 201 (expected 201)
+[2] REPLAY same message       -> HTTP 409 (expected 409)
+[3] send counter=5            -> HTTP 201 (expected 201)
+[4] REORDER old counter=3     -> HTTP 409 (expected 409)
+[result] Server-side replay/reordering rejected.
+[limit] A malicious server can ignore this check: the client MUST also verify the signed counter.

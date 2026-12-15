@@ -1,0 +1,12 @@
+[setup] register victim_eccc36: 201
+[attack] 7 wrong passwords in a row
+  attempt 1: HTTP 401 {'detail': 'Invalid credentials'}
+  attempt 2: HTTP 401 {'detail': 'Invalid credentials'}
+  attempt 3: HTTP 401 {'detail': 'Invalid credentials'}
+  attempt 4: HTTP 401 {'detail': 'Invalid credentials'}
+  attempt 5: HTTP 401 {'detail': 'Invalid credentials'}
+  attempt 6: HTTP 429 {'detail': 'Too many attempts, try again later'}
+  attempt 7: HTTP 429 {'detail': 'Too many attempts, try again later'}
+[check] CORRECT password during lockout: HTTP 429 -> PASS (blocked)
+[result] Brute force is throttled: lockout after 5 failures (15 min).
+[limit] Lockout per username can be abused to lock a victim out (DoS); mention in the report.
