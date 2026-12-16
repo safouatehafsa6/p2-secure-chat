@@ -122,7 +122,7 @@ def read(http, user):
                 raise ValueError("rejeu ou ancien message")
             text = decrypt_message(m["payload"], sender, user, counter, rsa_key, keys["sig_public_key"])
         except Exception as e:
-            print(f"Message de {sender} REJETE : {e or type(e).__name__}")
+            print(f"Message de {sender} REJETE : {str(e) or type(e).__name__}")
             continue
         state["received"][sender] = counter
         save_state(user, state)
