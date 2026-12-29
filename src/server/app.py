@@ -14,6 +14,8 @@ from typing import Optional
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerifyMismatchError
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
 from cryptography.hazmat.primitives.serialization import load_pem_public_key
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
@@ -65,9 +67,9 @@ def _sha256(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def _check_pem(pem: str):
+def _load_pem(pem: str):
     try:
-        load_pem_public_key(pem.encode())
+        return load_pem_public_key(pem.encode())
     except Exception:
         raise HTTPException(400, "Invalid public key (PEM expected)")
 
@@ -92,8 +94,11 @@ def current_user(authorization: Optional[str] = Header(default=None)) -> str:
 def register(body: RegisterIn):
     if not USERNAME_RE.match(body.username):
         raise HTTPException(400, "Username must be 3-32 chars: letters, digits, underscore")
-    _check_pem(body.enc_public_key)
-    _check_pem(body.sig_public_key)
+    enc = _load_pem(body.enc_public_key)
+    if not isinstance(enc, RSAPublicKey) or enc.key_size < 2048:
+        raise HTTPException(400, "Encryption key must be RSA, 2048 bits or more")
+    if not isinstance(_load_pem(body.sig_public_key), Ed25519PublicKey):
+        raise HTTPException(400, "Signature key must be Ed25519")
     pw_hash = ph.hash(body.password)
     try:
         with get_db() as db:
@@ -110,6 +115,7 @@ def register(body: RegisterIn):
 def login(body: LoginIn):
     now = int(time.time())
     with get_db() as db:
+        db.execute("BEGIN IMMEDIATE")
         st = db.execute("SELECT * FROM failed_logins WHERE username=?", (body.username,)).fetchone()
         if st and st["locked_until"] > now:
             raise HTTPException(429, "Too many attempts, try again later")
@@ -192,6 +198,7 @@ def send_message(body: MessageIn, user: str = Depends(current_user)):
 @app.get("/messages")
 def fetch_messages(user: str = Depends(current_user)):
     with get_db() as db:
+        db.execute("BEGIN IMMEDIATE")
         rows = db.execute(
             "SELECT id, sender, counter, payload, created_at FROM messages "
             "WHERE recipient=? AND delivered=0 ORDER BY id",
