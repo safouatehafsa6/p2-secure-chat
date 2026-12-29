@@ -1,14 +1,14 @@
 [1] EAVESDROPPING: what the server stores
-  stored: {"enc_key": "drwkv/7Fy1AUP6dCUPzziONk0jK1RCwOECva2VmeK8S8qjYisK26VwkuQJj2S4EbEMpiL3vQIa/nw6In0FtcOqX...
+  stored: {"enc_key": "E9TZknEmg+BHqlCRnZbZ0mM1xyoT5XVbqXs1nNxLU/1JKwfzWqFvCxef4HAisNRwI5iyblk/GCmy3tmGvhWfNcr...
   -> PASS: the plaintext is not visible to the server
 [2] TAMPERING: the server changes one bit of the ciphertext
-  client: Message de alice_d8fcde REJETE : InvalidSignature
+  client: Message de alice_b0be9a REJETE : InvalidSignature
   -> PASS: modified message rejected
 [3] REPLAY: the server delivers an old message again
-  first delivery: alice_d8fcde : rendez-vous a midi
-  second delivery: Message de alice_d8fcde REJETE : rejeu ou ancien message
+  first delivery: alice_b0be9a : rendez-vous a midi
+  second delivery: Message de alice_b0be9a REJETE : rejeu ou ancien message
   -> PASS: replayed message rejected
 [4] KEY SUBSTITUTION: the server replaces Bob's public keys
-  client: ALERTE : la cle de bob_13fa43 a change (substitution possible)
+  client: ALERTE : la cle de bob_3f862d a change (substitution possible)
   -> PASS: substitution detected, message not sent
 [limit] Detection relies on the fingerprint checked out-of-band at first contact.
