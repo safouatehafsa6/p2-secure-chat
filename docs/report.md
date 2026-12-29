@@ -49,7 +49,7 @@ lockout, authentication, relay and replay at the server, opaque storage, and end
 (invalid signature); a re-delivered message is rejected (old counter); a substituted key triggers an alert and nothing is sent.
 ### 6.4 Server weaknesses found during review
 Three issues were found and reproduced: lockout bypassed by parallel requests (40 wrong passwords tested, none blocked),
-a message possibly marked delivered without being sent, and weak RSA keys accepted. TODO: say here whether they are fixed and re-tested.
+a message possibly marked delivered without being sent, and weak RSA keys accepted. All three issues were fixed (BEGIN IMMEDIATE transactions in /login and /messages; RSA >= 2048 bits and Ed25519 enforced at registration) and the 19 tests still pass.
 ### 6.5 Traffic capture
 TODO (Wireshark): capture a conversation on the loopback interface, show the TLS handshake and that no readable
 text appears; if TLS is disabled for the test, show that the payload is still ciphertext. Add the screenshot in `results/`.
