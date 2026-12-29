@@ -51,8 +51,7 @@ lockout, authentication, relay and replay at the server, opaque storage, and end
 Three issues were found and reproduced: lockout bypassed by parallel requests (40 wrong passwords tested, none blocked),
 a message possibly marked delivered without being sent, and weak RSA keys accepted. All three issues were fixed (BEGIN IMMEDIATE transactions in /login and /messages; RSA >= 2048 bits and Ed25519 enforced at registration) and the 19 tests still pass.
 ### 6.5 Traffic capture
-TODO (Wireshark): capture a conversation on the loopback interface, show the TLS handshake and that no readable
-text appears; if TLS is disabled for the test, show that the payload is still ciphertext. Add the screenshot in `results/`.
+We captured the loopback traffic on port 8443 while a message was sent from tom to lea (`results/capture_tls.pcapng`, `results/wireshark_tls.png`). The capture shows a TLS 1.3 handshake followed only by encrypted "Application Data" records. A search for the plaintext "message secret" in the capture file returns no match (`results/wireshark_recherche.png`); a control search for a string known to be in the file ("Loopback") does match, so the search method works. An eavesdropper on the network therefore sees no readable content. Because TLS also encrypts this channel, the capture shows transport protection, not end-to-end encryption alone; the end-to-end property is shown by the server-side test in `results/attack_e2ee.txt`, where the stored payload does not contain the plaintext.
 
 ## 7. Discussion and limitations
 - No forward secrecy: a stolen RSA private key decrypts all captured past messages. Bonus: X25519 ephemeral keys or a ratchet.
