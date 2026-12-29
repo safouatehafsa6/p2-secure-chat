@@ -1,4 +1,4 @@
-[setup] register victim_eccc36: 201
+[setup] register victim_de865d: 201
 [attack] 7 wrong passwords in a row
   attempt 1: HTTP 401 {'detail': 'Invalid credentials'}
   attempt 2: HTTP 401 {'detail': 'Invalid credentials'}
